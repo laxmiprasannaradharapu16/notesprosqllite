@@ -1,0 +1,234 @@
+/* =========================
+   Global Reset
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   Background
+========================= */
+body.bg {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: url("bg.avif.avif") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #0f172a;
+}
+
+/* Overlay for readability */
+body.bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        rgba(15, 23, 42, 0.65),
+        rgba(15, 23, 42, 0.65)
+    );
+    z-index: -1;
+}
+
+/* =========================
+   Header / Navbar
+========================= */
+.navbar {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 16px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+/* Logo */
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Menu */
+.nav-menu {
+    display: flex;
+    gap: 22px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: 0.25s ease;
+}
+
+.nav-menu a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   Main Container
+========================= */
+.container {
+    max-width: 950px;
+    margin: 120px auto 120px;  /* top & bottom spacing */
+    background: rgba(255,255,255,0.93);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.30);
+}
+
+
+/* Headings */
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* =========================
+   Notes Cards
+========================= */
+.note-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.25s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.15);
+}
+
+.note-card h3 {
+    margin-bottom: 6px;
+    color: #1e293b;
+}
+
+/* =========================
+   Forms
+========================= */
+input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.25);
+}
+
+/* =========================
+   Buttons
+========================= */
+button {
+    padding: 10px 26px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59,130,246,0.45);
+}
+
+/* Delete button */
+.delete-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.delete-btn:hover {
+    box-shadow: 0 10px 25px rgba(239,68,68,0.45);
+}
+
+/* =========================
+   Auth Pages
+========================= */
+.auth-box {
+    width: 420px;
+    margin: 140px auto;
+    background: rgba(255,255,255,0.96);
+    padding: 42px;
+    border-radius: 20px;
+    box-shadow: 0 35px 70px rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+.auth-box h2 {
+    margin-bottom: 22px;
+}
+
+.auth-box a {
+    display: block;
+    margin-top: 14px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* =========================
+   Footer
+========================= */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 14px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container {
+        margin: 40px 15px;
+        padding: 25px;
+    }
+
+    .auth-box {
+        width: 90%;
+        margin: 90px auto;
+    }
+}

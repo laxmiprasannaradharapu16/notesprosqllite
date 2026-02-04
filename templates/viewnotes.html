@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  {% extends "base.html" %}
+{% block content %}
+<h2>Your Notes</h2>
+
+{% for note in notes %}
+<div class="note-card">
+    <h3>{{ note.title }}</h3>
+    <p>{{ note.content[:120] }}...</p>
+    <a href="/viewnotes/{{ note.id }}">View</a> |
+    <a href="/updatenote/{{ note.id }}">Edit</a>
+    <form method="POST" action="/deletenote/{{ note.id }}" style="display:inline;">
+        <button class="delete-btn">Delete</button>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}
+
+</body>
+</html>

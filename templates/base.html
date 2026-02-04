@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NotesApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+
+<header class="navbar">
+    <div class="logo">📝 NotesApp</div>
+    <nav class="nav-menu">
+        <a href="/viewall">Dashboard</a>
+        <a href="/addnote">Add Notes</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>
+        <strong>Laxmi Prasanna</strong> – Built with❤️ using 
+        Flask, MySQL, and Bootstrap.
+    </p>
+</footer>
+
+</body>
+</html>
